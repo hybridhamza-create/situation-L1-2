@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Situation Rapide — Lignes 1 & 2 (Équipes A/B/C/D)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --input-bg: #020617;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-dark: #15803d;
+      --danger: #ef4444;
+      --danger-dark: #991b1b;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 12px 12px 92px;
+    }
+    .container { max-width: 520px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 12px; }
+    .header h1 { font-size: 18px; margin: 0 0 4px; color: #fff; }
+    .header p { font-size: 12px; color: var(--muted); margin: 0; }
+    .teams {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      padding: 8px 0;
+      z-index: 20;
+    }
+    .teams button {
+      padding: 11px 6px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      background: var(--card);
+      color: var(--text);
+    }
+    .teams button.active {
+      background: var(--accent-dark);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .top-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .poste-tag {
+      font-size: 12px;
+      color: #cbd5e1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 10px;
+      direction: ltr;
+    }
+    .btn-reset {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: var(--card);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #86efac;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .field { margin-bottom: 12px; }
+    .field:last-child { margin-bottom: 0; }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: var(--input-bg);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+    }
+    .date-row { display: flex; gap: 8px; align-items: center; }
+    .date-row input[type="text"] { flex: 1; direction: ltr; text-align: center; font-weight: 700; }
+    .btn-today {
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: var(--accent-dark);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .poste-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .poste-btn {
+      padding: 11px 8px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: var(--input-bg);
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      direction: ltr;
+    }
+    .poste-btn.active {
+      background: var(--accent-dark);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .unit-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--input-bg);
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 3px 10px;
+      direction: ltr;
+    }
+    .unit-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+    }
+    .unit-wrap input[type="text"] {
+      border: 0;
+      padding: 8px 4px;
+      background: transparent;
+      box-shadow: none;
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      font-weight: 700;
+    }
+    .unit-tag, .prefix-tag, .sep-tag {
+      font-size: 12px;
+      color: #86efac;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .toggle-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .toggle-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .toggle-btn.on.active { background: var(--accent-dark); border-color: var(--accent); color: #fff; }
+    .toggle-btn.off.active { background: var(--danger-dark); border-color: var(--danger); color: #fff; }
+    .preview-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .preview-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      direction: ltr;
+      text-align: left;
+    }
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      z-index: 30;
+    }
+    .bottom-inner { width: 100%; max-width: 520px; display: flex; gap: 8px; }
+    .btn { flex: 1; padding: 13px 10px; border: 0; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .btn-wa { flex: 1.6; background: var(--accent); color: #052e16; }
+    .btn-cp { background: #e2e8f0; color: #0f172a; }
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16a34a;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 40;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📊 مولّد الستوياسيون — Lignes 1 & 2</h1>
+      <p>ترتيب عمودي بالكامل • Enter للنزول • فواصل وسلاسل مثبّتة</p>
+    </div>
+
+    <div class="teams" id="teams">
+      <button type="button" data-eq="A">Équipe A</button>
+      <button type="button" data-eq="B">Équipe B</button>
+      <button type="button" data-eq="C">Équipe C</button>
+      <button type="button" data-eq="D" class="active">Équipe D</button>
+    </div>
+
+    <div class="top-tools">
+      <span class="poste-tag" id="posteLabel">18h00-06h00</span>
+      <button type="button" class="btn-reset" id="resetBtn">🔄 Réinitialiser</button>
+    </div>
+
+    <form id="form" autocomplete="off">
+      <div class="section">
+        <div class="section-title">🕒 التوقيت والتاريخ</div>
+        <div class="field">
+          <label>Heure (تلقائي بالساعة فقط)</label>
+          <div class="date-row">
+            <input type="text" id="heure" value="" enterkeyhint="next" />
+            <button type="button" class="btn-today" id="nowHourBtn">🕒 الآن</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Date (تلقائي بتاريخ اليوم)</label>
+          <div class="date-row">
+            <input type="text" id="date" value="" enterkeyhint="next" />
+            <button type="button" class="btn-today" id="todayBtn">📅 اليوم</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>ساعة البوست (اختيارية)</label>
+          <div class="poste-row" id="posteButtons">
+            <button type="button" class="poste-btn" data-poste="6h00-18h00">6h00-18h00</button>
+            <button type="button" class="poste-btn active" data-poste="18h00-06h00">18h00-06h00</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">⛏️ CARRIÈRE</div>
+        <div class="field">
+          <div class="toggle-row" data-toggle="carriereStatus">
+            <button type="button" class="toggle-btn on" data-val="on">🟢 En service</button>
+            <button type="button" class="toggle-btn off active" data-val="off">🔴 À l'arrêt</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Tas en consommation (مثبت: reste)</label>
+          <div class="unit-wrap">
+            <span class="prefix-tag">reste</span>
+            <input type="text" id="tasCons" value="45" inputmode="decimal" enterkeyhint="next" />
+            <span class="unit-tag">m</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Tas en formation</label>
+          <div class="unit-wrap">
+            <input type="text" id="tasForm" value="6486" inputmode="numeric" enterkeyhint="next" />
+            <span class="unit-tag">T</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="7" />
+            <circle cx="12" cy="12" r="2.5" />
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+          </svg>
+          <span>BROYEURS CRU</span>
+        </div>
+        <div class="field">
+          <label>Cru 1</label>
+          <div class="toggle-row" data-toggle="cru1Status">
+            <button type="button" class="toggle-btn on active" data-val="on">🟢 En service</button>
+            <button type="button" class="toggle-btn off" data-val="off">🔴 À l'arrêt</button>
+          </div>
+          <div class="unit-wrap">
+            <input type="text" id="cru1Val" value="270" inputmode="decimal" enterkeyhint="next" />
+            <span class="unit-tag" id="cru1Unit">t/h</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Cru 2</label>
+          <div class="toggle-row" data-toggle="cru2Status">
+            <button type="button" class="toggle-btn on" data-val="on">🟢 En service</button>
+            <button type="button" class="toggle-btn off active" data-val="off">🔴 À l'arrêt</button>
+          </div>
+          <div class="unit-wrap">
+            <input type="text" id="cru2Val" value="" inputmode="decimal" placeholder="اختياري: t/h أو سبب" enterkeyhint="next" />
+            <span class="unit-tag" id="cru2Unit">t/h</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Niveau silo homo ligne n°1 (مثبت: /)</label>
+          <div class="unit-wrap">
+            <input type="text" id="homo1A" value="11" inputmode="decimal" enterkeyhint="next" />
+            <span class="sep-tag">/</span>
+            <input type="text" id="homo1B" value="11,5" inputmode="decimal" enterkeyhint="next" />
+            <span class="unit-tag">m</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Niveau silo homo ligne n°2 (مثبت: /)</label>
+          <div class="unit-wrap">
+            <input type="text" id="homo2A" value="11" inputmode="decimal" enterkeyhint="next" />
+            <span class="sep-tag">/</span>
+            <input type="text" id="homo2B" value="11" inputmode="decimal" enterkeyhint="next" />
+            <span class="unit-tag">m</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">🔥 FOURS & SILOS KK</div>
+        <div class="field">
+          <label>Four 1</label>
+          <div class="toggle-row" data-toggle="four1Status">
+            <button type="button" class="toggle-btn on active" data-val="on">🟢 En service</button>
+            <button type="button" class="toggle-btn off" data-val="off">🔴 À l'arrêt</button>
+          </div>
+          <div class="unit-wrap">
+            <input type="text" id="four1Val" value="225" inputmode="decimal" enterkeyhint="next" />
+            <span class="unit-tag" id="four1Unit">t/h</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Vib Sp1 (مثبت: /)</label>
+          <div class="unit-wrap">
+            <input type="text" id="vibSp1A" value="36" inputmode="decimal" enterkeyhint="next" />
+            <span class="sep-tag">% /</span>
+            <input type="text" id="vibSp1B" value="29" inputmode="decimal" enterkeyhint="next" />
+            <span class="unit-tag">%</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Four 2</label>
+          <div class="toggle-row" data-toggle="four2Status">
+            <button type="button" class="toggle-btn on" data-val="on">🟢 En service</button>
+            <button type="button" class="toggle-btn off active" data-val="off">🔴 À l'arrêt</button>
+          </div>
+          <div class="unit-wrap">
+            <input type="text" id="four2Val" value="" inputmode="decimal" placeholder="اختياري: t/h أو سبب" enterkeyhint="next" />
+            <span class="unit-tag" id="four2Unit">t/h</span>
+          </div>
+        </div>
+        <div class="field"><label>Silo KK 01</label><input type="text" id="kk01" value="16.5" inputmode="decimal" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo KK 02</label><input type="text" id="kk02" value="05" inputmode="decimal" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo KK 03</label><input type="text" id="kk03" value="13" inputmode="decimal" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo KK 04</label><input type="text" id="kk04" value="05" inputmode="decimal" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo KK 05</label><input type="text" id="kk05" value="08" inputmode="decimal" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo KK 06</label><input type="text" id="kk06" value="20" inputmode="decimal" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo KK 07</label><input type="text" id="kk07" value="17" inputmode="decimal" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo KK 08</label><input type="text" id="kk08" value="08" inputmode="decimal" enterkeyhint="next" /></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">⚙️ CIMENTS & SILOS</div>
+        <div class="field">
+          <label>BK1</label>
+          <div class="toggle-row" data-toggle="bk1Status">
+            <button type="button" class="toggle-btn on" data-val="on">🟢 En service</button>
+            <button type="button" class="toggle-btn off active" data-val="off">🔴 À l'arrêt</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>BK2</label>
+          <div class="toggle-row" data-toggle="bk2Status">
+            <button type="button" class="toggle-btn on" data-val="on">🟢 En service</button>
+            <button type="button" class="toggle-btn off active" data-val="off">🔴 À l'arrêt</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>BK3</label>
+          <div class="toggle-row" data-toggle="bk3Status">
+            <button type="button" class="toggle-btn on" data-val="on">🟢 En service</button>
+            <button type="button" class="toggle-btn off active" data-val="off">🔴 À l'arrêt</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>BK4</label>
+          <div class="toggle-row" data-toggle="bk4Status">
+            <button type="button" class="toggle-btn on" data-val="on">🟢 En service</button>
+            <button type="button" class="toggle-btn off active" data-val="off">🔴 À l'arrêt</button>
+          </div>
+        </div>
+        <div class="field"><label>Silo 01</label><input type="text" id="s01" value="03,5 (32.5)" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo 02</label><input type="text" id="s02" value="19" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo 03</label><input type="text" id="s03" value="07" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo 04</label><input type="text" id="s04" value="15,5 (crs)" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo 05</label><input type="text" id="s05" value="07" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo 06</label><input type="text" id="s06" value="11 (crs)" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo 07</label><input type="text" id="s07" value="13" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo 08</label><input type="text" id="s08" value="12,5" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo 09</label><input type="text" id="s09" value="13" enterkeyhint="next" /></div>
+        <div class="field"><label>Silo 10</label><input type="text" id="s10" value="04" enterkeyhint="done" /></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">🚛 EXPÉDITION</div>
+        <div class="toggle-row" data-toggle="expStatus">
+          <button type="button" class="toggle-btn on active" data-val="on">🟢 En service</button>
+          <button type="button" class="toggle-btn off" data-val="off">🔴 À l'arrêt</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="preview-box">
+      <div class="preview-label">
+        <span>معاينة رسالة واتساب</span>
+        <span id="teamBadge">Équipe D</span>
+      </div>
+      <pre id="preview"></pre>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button type="button" class="btn btn-cp" id="copyBtn">📋 نسخ</button>
+      <button type="button" class="btn btn-wa" id="waBtn">📲 إرسال واتساب</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">تم النسخ بنجاح</div>
+
+  <script>
+    function getTodayDate() {
+      const now = new Date();
+      return `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+    }
+    function getCurrentHour() {
+      return `${String(new Date().getHours()).padStart(2,'0')}H00`;
+    }
+
+    const inputFields = [
+      'heure','date','tasCons','tasForm',
+      'cru1Val','cru2Val','homo1A','homo1B','homo2A','homo2B',
+      'four1Val','vibSp1A','vibSp1B','four2Val',
+      'kk01','kk02','kk03','kk04','kk05','kk06','kk07','kk08',
+      's01','s02','s03','s04','s05','s06','s07','s08','s09','s10'
+    ];
+    const toggleFields = {
+      carriereStatus: 'off',
+      cru1Status: 'on',
+      cru2Status: 'off',
+      four1Status: 'on',
+      four2Status: 'off',
+      bk1Status: 'off',
+      bk2Status: 'off',
+      bk3Status: 'off',
+      bk4Status: 'off',
+      expStatus: 'on'
+    };
+
+    let eq = 'D';
+    let poste = '18h00-06h00';
+    const statusState = { ...toggleFields };
+    const defaultInputs = Object.fromEntries(inputFields.map(k => [k, document.getElementById(k).value]));
+    const memoryStore = {};
+
+    function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return memoryStore[k] || null; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { memoryStore[k] = v; } }
+    function safeRemove(k) { try { localStorage.removeItem(k); } catch (e) { delete memoryStore[k]; } }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1600);
+    }
+
+    function updatePosteUI() {
+      document.querySelectorAll('#posteButtons .poste-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.poste === poste);
+      });
+      document.getElementById('posteLabel').textContent = poste;
+    }
+
+    function updateToggleUI() {
+      document.querySelectorAll('.toggle-row').forEach(row => {
+        const key = row.dataset.toggle;
+        row.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.val === statusState[key]));
+      });
+      ['cru1','cru2','four1','four2'].forEach(id => {
+        const u = document.getElementById(id + 'Unit');
+        if (u) u.style.display = statusState[id + 'Status'] === 'on' ? 'inline' : 'none';
+      });
+    }
+
+    function fmtLineUnit(status, val, unit = 't/h') {
+      const clean = (val || '').trim();
+      if (status === 'on') return clean ? `🟢 ${clean.replace(/t\/h/gi,'').trim()} ${unit}` : '🟢 En service';
+      return clean ? `🔴 À l'arrêt (${clean})` : "🔴 À l'arrêt";
+    }
+
+    function loadTeam(team, forceDefaults = false) {
+      eq = team;
+      document.getElementById('teamBadge').textContent = 'Équipe ' + team;
+      document.querySelectorAll('#teams button').forEach(b => b.classList.toggle('active', b.dataset.eq === team));
+      let saved = null;
+      if (!forceDefaults) {
+        try { saved = JSON.parse(safeGet('sit_l12_v2_eq_' + team) || 'null'); } catch (e) { saved = null; }
+      }
+      poste = (saved && saved.poste) ? saved.poste : '18h00-06h00';
+      inputFields.forEach(k => {
+        if (k === 'date') document.getElementById(k).value = getTodayDate();
+        else if (k === 'heure') document.getElementById(k).value = getCurrentHour();
+        else document.getElementById(k).value = (saved && saved.inputs && saved.inputs[k] !== undefined) ? saved.inputs[k] : defaultInputs[k];
+      });
+      Object.keys(toggleFields).forEach(k => {
+        statusState[k] = (saved && saved.status && saved.status[k]) ? saved.status[k] : toggleFields[k];
+      });
+      updatePosteUI();
+      updateToggleUI();
+      render();
+    }
+
+    function buildMsg() {
+      const v = Object.fromEntries(inputFields.map(k => [k, document.getElementById(k).value.trim()]));
+      const headerDot = statusState.four1Status === 'on' || statusState.expStatus === 'on' ? '🟢' : '🔴';
+      const bkLine = (n) => statusState['bk'+n+'Status'] === 'on' ? '🟢 En service' : "🔴 À l'arrêt";
+      const tasConsClean = v.tasCons.replace(/^reste\s*/i, '').trim();
+
+      return [
+        `${headerDot} *SITUATION À ${v.heure}* (${poste})`,
+        `📅 *Date : ${v.date}*`,
+        `👥 *Équipe postée : ${eq}*`,
+        ``,
+        `⛏️ *CARRIÈRE*`,
+        `- ${statusState.carriereStatus === 'on' ? '🟢 En service' : "🔴 À l'arrêt"}`,
+        `- Tas en consommation : reste ${tasConsClean} m`,
+        `- Tas en formation : ${v.tasForm}T`,
+        ``,
+        `⚙️ *BROYEURS CRU*`,
+        `- Cru 1 : ${fmtLineUnit(statusState.cru1Status, v.cru1Val, 't/h')}`,
+        `- Cru 2 : ${fmtLineUnit(statusState.cru2Status, v.cru2Val, 't/h')}`,
+        `- Niveau silo homo ligne n°1 : ${v.homo1A} m / ${v.homo1B} m`,
+        `- Niveau silo homo ligne n°2 : ${v.homo2A} m / ${v.homo2B} m`,
+        ``,
+        `🔥 *FOURS*`,
+        `- Four 1 : ${fmtLineUnit(statusState.four1Status, v.four1Val, 't/h')}`,
+        `- Vib Sp1 : ${v.vibSp1A} % / ${v.vibSp1B} %`,
+        `- Four 2 : ${fmtLineUnit(statusState.four2Status, v.four2Val, 't/h')}`,
+        `- *Niveaux silos KK :*`,
+        `    - Silo n°01 : ${v.kk01}`,
+        `    - Silo n°02 : ${v.kk02}`,
+        `    - Silo n°03 : ${v.kk03}`,
+        `    - Silo n°04 : ${v.kk04}`,
+        `    - Silo n°05 : ${v.kk05}`,
+        `    - Silo n°06 : ${v.kk06}`,
+        `    - Silo n°07 : ${v.kk07}`,
+        `    - Silo n°08 : ${v.kk08}`,
+        ``,
+        `⚙️ *CIMENTS*`,
+        `- Broyeur BK1 : ${bkLine(1)}`,
+        `- Broyeur BK2 : ${bkLine(2)}`,
+        `- Broyeur BK3 : ${bkLine(3)}`,
+        `- Broyeur BK4 : ${bkLine(4)}`,
+        `- *Niveaux silos ciments :*`,
+        `    - Silo 01 : ${v.s01}`,
+        `    - Silo 02 : ${v.s02}`,
+        `    - Silo 03 : ${v.s03}`,
+        `    - Silo 04 : ${v.s04}`,
+        `    - Silo 05 : ${v.s05}`,
+        `    - Silo 06 : ${v.s06}`,
+        `    - Silo 07 : ${v.s07}`,
+        `    - Silo 08 : ${v.s08}`,
+        `    - Silo 09 : ${v.s09}`,
+        `    - Silo 10 : ${v.s10}`,
+        ``,
+        `🚛 *EXPÉDITION*`,
+        `- ${statusState.expStatus === 'on' ? '🟢 En service' : "🔴 À l'arrêt"}`
+      ].join('\n');
+    }
+
+    function render() {
+      safeSet('sit_l12_v2_eq_' + eq, JSON.stringify({
+        poste,
+        inputs: Object.fromEntries(inputFields.map(k => [k, document.getElementById(k).value])),
+        status: { ...statusState }
+      }));
+      document.getElementById('preview').textContent = buildMsg();
+    }
+
+    document.querySelectorAll('#posteButtons .poste-btn').forEach(btn => {
+      btn.addEventListener('click', () => { poste = btn.dataset.poste; updatePosteUI(); render(); });
+    });
+
+    document.querySelectorAll('.toggle-row').forEach(row => {
+      const key = row.dataset.toggle;
+      row.querySelectorAll('.toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => { statusState[key] = btn.dataset.val; updateToggleUI(); render(); });
+      });
+    });
+
+    inputFields.forEach((k, i) => {
+      const el = document.getElementById(k);
+      el.addEventListener('input', render);
+      el.addEventListener('focus', () => setTimeout(() => { try { el.select(); } catch (e) {} }, 20));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const next = document.getElementById(inputFields[i + 1]);
+          if (next) { next.focus(); next.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          else { el.blur(); document.getElementById('waBtn').focus(); }
+        }
+      });
+    });
+
+    document.querySelectorAll('#teams button').forEach(btn => btn.addEventListener('click', () => loadTeam(btn.dataset.eq)));
+    document.getElementById('nowHourBtn').addEventListener('click', () => { document.getElementById('heure').value = getCurrentHour(); render(); showToast('تم وضع الساعة الحالية'); });
+    document.getElementById('todayBtn').addEventListener('click', () => { document.getElementById('date').value = getTodayDate(); render(); showToast('تم وضع تاريخ اليوم'); });
+    document.getElementById('resetBtn').addEventListener('click', () => { safeRemove('sit_l12_v2_eq_' + eq); loadTeam(eq, true); showToast('تم التصفير'); });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const txt = buildMsg();
+      try { await navigator.clipboard.writeText(txt); } catch (e) {
+        const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      }
+      showToast('تم النسخ بنجاح');
+    });
+
+    document.getElementById('waBtn').addEventListener('click', () => window.open('https://wa.me/?text=' + encodeURIComponent(buildMsg()), '_blank'));
+
+    loadTeam('D');
+  </script>
+</body>
+</html>
