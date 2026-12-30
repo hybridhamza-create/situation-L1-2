@@ -94,13 +94,13 @@
       color: #86efac;
       margin: 0 0 10px;
     }
-    .field { margin-bottom: 12px; }
+    .field { margin-bottom: 10px; }
     .field:last-child { margin-bottom: 0; }
     label {
       display: block;
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     input[type="text"] {
       width: 100%;
@@ -178,11 +178,6 @@
       user-select: none;
     }
     .vidange-check input { accent-color: #f59e0b; width: 16px; height: 16px; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
     .pair-wrap {
       display: flex;
       align-items: center;
@@ -306,7 +301,7 @@
   <div class="container">
     <div class="header">
       <h1>📊 Situation 1-2 Ligne</h1>
-      <p>Homo 1 &amp; 2 (m) • Vib Sp1 &amp; Sp2 (/) • Enter للأرقام • vidange</p>
+      <p>Vib Sp1 &amp; Sp2 مع بعض • vidange في BK1/BK2 فقط • Enter عمودي</p>
     </div>
 
     <div class="teams" id="teams">
@@ -352,7 +347,7 @@
             <button type="button" class="sub-mode-btn active" data-mode="sur prémélange">sur prémélange</button>
             <button type="button" class="sub-mode-btn" data-mode="sur ajout">sur ajout</button>
           </div>
-          <input type="text" id="carriereNote" value="" placeholder="ملاحظة إضافية أو سبب التوقف (اختياري)" enterkeyhint="next" />
+          <input type="text" id="carriereNote" value="" placeholder="ملاحظة إضافية أو سبب التوقف (اختياري)" />
         </div>
       </div>
 
@@ -365,13 +360,12 @@
             <button type="button" class="toggle-btn off active" data-val="off">🔴 À l'arrêt</button>
           </div>
           <div class="unit-wrap" id="cru1DebitWrap">
-            <input type="text" id="cru1Val" value="" inputmode="decimal" placeholder="Débit (t/h)" enterkeyhint="next" />
+            <input type="text" id="cru1Val" value="" inputmode="decimal" placeholder="Débit (t/h)" class="num-nav" />
             <span class="unit-tag">t/h</span>
           </div>
           <div class="reason-box" id="cru1ReasonWrap">
-            <label class="vidange-check"><input type="checkbox" id="cru1Vidange" /><span>vidange</span></label>
             <label>سبب توقف Cru 1</label>
-            <input type="text" id="cru1Reason" value="contre-poids bande d'alimentation déraillé de sa glissière" placeholder="اكتب سبب التوقف..." enterkeyhint="next" />
+            <input type="text" id="cru1Reason" value="contre-poids bande d'alimentation déraillé de sa glissière" placeholder="اكتب سبب التوقف..." />
           </div>
         </div>
 
@@ -382,13 +376,12 @@
             <button type="button" class="toggle-btn off" data-val="off">🔴 À l'arrêt</button>
           </div>
           <div class="unit-wrap" id="cru2DebitWrap">
-            <input type="text" id="cru2Val" value="280" inputmode="decimal" placeholder="Débit (t/h)" enterkeyhint="next" />
+            <input type="text" id="cru2Val" value="280" inputmode="decimal" placeholder="Débit (t/h)" class="num-nav" />
             <span class="unit-tag">t/h</span>
           </div>
           <div class="reason-box" id="cru2ReasonWrap">
-            <label class="vidange-check"><input type="checkbox" id="cru2Vidange" /><span>vidange</span></label>
             <label>سبب توقف Cru 2</label>
-            <input type="text" id="cru2Reason" value="" placeholder="اكتب سبب التوقف..." enterkeyhint="next" />
+            <input type="text" id="cru2Reason" value="" placeholder="اكتب سبب التوقف..." />
           </div>
         </div>
 
@@ -430,16 +423,6 @@
           <div class="reason-box" id="four1ReasonWrap">
             <input type="text" id="four1Reason" value="" placeholder="سبب توقف four 1" />
           </div>
-          <div class="reason-box">
-            <label>Vib Sp1</label>
-            <div class="pair-wrap">
-              <input type="text" id="vsp1A" value="36" inputmode="decimal" class="num-nav" />
-              <span class="unit-tag">%</span>
-              <span class="sep-tag">/</span>
-              <input type="text" id="vsp1B" value="29" inputmode="decimal" class="num-nav" />
-              <span class="unit-tag">%</span>
-            </div>
-          </div>
         </div>
 
         <div class="field">
@@ -455,31 +438,28 @@
           <div class="reason-box" id="four2ReasonWrap">
             <input type="text" id="four2Reason" value="" placeholder="سبب توقف four 2 (اختياري)" />
           </div>
-          <div class="reason-box">
-            <label>Vib Sp2</label>
-            <div class="pair-wrap">
-              <input type="text" id="vsp2A" value="" inputmode="decimal" placeholder="Sp2-1" class="num-nav" />
-              <span class="unit-tag">%</span>
-              <span class="sep-tag">/</span>
-              <input type="text" id="vsp2B" value="" inputmode="decimal" placeholder="Sp2-2" class="num-nav" />
-              <span class="unit-tag">%</span>
-            </div>
+        </div>
+
+        <div class="field">
+          <label>Vib Sp1 / Vib Sp2</label>
+          <div class="pair-wrap">
+            <input type="text" id="vsp1" value="36% / 29%" inputmode="decimal" placeholder="Vib Sp1" class="num-nav" />
+            <span class="sep-tag">/</span>
+            <input type="text" id="vsp2" value="" inputmode="decimal" placeholder="Vib Sp2" class="num-nav" />
           </div>
         </div>
       </div>
 
       <div class="section">
         <div class="section-title">■ Niveau silos kk</div>
-        <div class="grid-2">
-          <div class="field"><label>silo n° 01</label><input type="text" id="kk01" value="16.5" inputmode="decimal" class="num-nav" /></div>
-          <div class="field"><label>silo n° 02</label><input type="text" id="kk02" value="05" inputmode="decimal" class="num-nav" /></div>
-          <div class="field"><label>silo n° 03</label><input type="text" id="kk03" value="13" inputmode="decimal" class="num-nav" /></div>
-          <div class="field"><label>silo n° 04</label><input type="text" id="kk04" value="05" inputmode="decimal" class="num-nav" /></div>
-          <div class="field"><label>silo n° 05</label><input type="text" id="kk05" value="08" inputmode="decimal" class="num-nav" /></div>
-          <div class="field"><label>silo n° 06</label><input type="text" id="kk06" value="20" inputmode="decimal" class="num-nav" /></div>
-          <div class="field"><label>silo n° 07</label><input type="text" id="kk07" value="17" inputmode="decimal" class="num-nav" /></div>
-          <div class="field"><label>silo n° 08</label><input type="text" id="kk08" value="08" inputmode="decimal" class="num-nav" /></div>
-        </div>
+        <div class="field"><label>silo n° 01</label><input type="text" id="kk01" value="16.5" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>silo n° 02</label><input type="text" id="kk02" value="05" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>silo n° 03</label><input type="text" id="kk03" value="13" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>silo n° 04</label><input type="text" id="kk04" value="05" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>silo n° 05</label><input type="text" id="kk05" value="08" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>silo n° 06</label><input type="text" id="kk06" value="20" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>silo n° 07</label><input type="text" id="kk07" value="17" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>silo n° 08</label><input type="text" id="kk08" value="08" inputmode="decimal" class="num-nav" /></div>
       </div>
 
       <div class="section">
@@ -487,5 +467,330 @@
         <div class="field">
           <label>Broyeur BK1</label>
           <div class="toggle-row" data-toggle="bk1Status"><button type="button" class="toggle-btn on" data-val="on">🟢 En service</button><button type="button" class="toggle-btn off active" data-val="off">🔴 à l'arrêt</button></div>
-          <div id="bk1VidangeWrap"><label class="vidange-check"><input type="checkbox" id="
+          <div id="bk1VidangeWrap"><label class="vidange-check"><input type="checkbox" id="bk1Vidange" /><span>vidange</span></label></div>
+          <input type="text" id="bk1Note" value="" placeholder="ملاحظة أو سبب التوقف (اختياري)" />
+        </div>
+        <div class="field">
+          <label>Broyeur BK2</label>
+          <div class="toggle-row" data-toggle="bk2Status"><button type="button" class="toggle-btn on" data-val="on">🟢 En service</button><button type="button" class="toggle-btn off active" data-val="off">🔴 à l'arrêt</button></div>
+          <div id="bk2VidangeWrap"><label class="vidange-check"><input type="checkbox" id="bk2Vidange" /><span>vidange</span></label></div>
+          <input type="text" id="bk2Note" value="" placeholder="ملاحظة أو سبب التوقف (اختياري)" />
+        </div>
+        <div class="field">
+          <label>Broyeur BK3</label>
+          <div class="toggle-row" data-toggle="bk3Status"><button type="button" class="toggle-btn on" data-val="on">🟢 En service</button><button type="button" class="toggle-btn off active" data-val="off">🔴 à l'arrêt</button></div>
+          <input type="text" id="bk3Note" value="" placeholder="ملاحظة أو سبب التوقف (اختياري)" />
+        </div>
+        <div class="field">
+          <label>Broyeur BK4</label>
+          <div class="toggle-row" data-toggle="bk4Status"><button type="button" class="toggle-btn on" data-val="on">🟢 En service</button><button type="button" class="toggle-btn off active" data-val="off">🔴 à l'arrêt</button></div>
+          <input type="text" id="bk4Note" value="" placeholder="ملاحظة أو سبب التوقف (اختياري)" />
+        </div>
+      </div>
 
+      <div class="section">
+        <div class="section-title">Niveau silos ciments:</div>
+        <div class="field"><label>Silo 01</label><input type="text" id="sc01" value="03,5 (32.5)" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>Silo 02</label><input type="text" id="sc02" value="19" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>Silo 03</label><input type="text" id="sc03" value="07" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>Silo 04</label><input type="text" id="sc04" value="15,5 (crs)" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>Silo 05</label><input type="text" id="sc05" value="07" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>Silo 06</label><input type="text" id="sc06" value="11 (crs )" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>Silo 07</label><input type="text" id="sc07" value="13" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>Silo 08</label><input type="text" id="sc08" value="12,5" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>Silo 09</label><input type="text" id="sc09" value="13" inputmode="decimal" class="num-nav" /></div>
+        <div class="field"><label>Silo 10</label><input type="text" id="sc10" value="04" inputmode="decimal" class="num-nav" /></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Expédition</div>
+        <div class="toggle-row" data-toggle="expStatus">
+          <button type="button" class="toggle-btn on active" data-val="on">🟢 en service</button>
+          <button type="button" class="toggle-btn off" data-val="off">🔴 à l'arrêt</button>
+        </div>
+        <input type="text" id="expNote" value="" placeholder="ملاحظة إضافية (اختياري)" enterkeyhint="done" />
+      </div>
+    </form>
+
+    <div class="preview-box">
+      <div class="preview-label">
+        <span>معاينة رسالة واتساب</span>
+        <span id="teamBadge">Équipe D</span>
+      </div>
+      <pre id="preview"></pre>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button type="button" class="btn btn-cp" id="copyBtn">📋 نسخ</button>
+      <button type="button" class="btn btn-wa" id="waBtn">📲 إرسال واتساب</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">تم النسخ بنجاح</div>
+
+  <script>
+    function getTodayDate() {
+      const now = new Date();
+      return `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+    }
+
+    const inputFields = [
+      'date', 'carriereNote',
+      'cru1Val', 'cru1Reason', 'cru2Val', 'cru2Reason',
+      'homoL1A', 'homoL1B', 'homoL2A', 'homoL2B',
+      'four1Val', 'four1Reason', 'four2Val', 'four2Reason', 'vsp1', 'vsp2',
+      'kk01','kk02','kk03','kk04','kk05','kk06','kk07','kk08',
+      'bk1Note','bk2Note','bk3Note','bk4Note',
+      'sc01','sc02','sc03','sc04','sc05','sc06','sc07','sc08','sc09','sc10',
+      'expNote'
+    ];
+    const checkFields = ['bk1Vidange', 'bk2Vidange'];
+    const toggleFields = {
+      carriereStatus: 'on',
+      cru1Status: 'off',
+      cru2Status: 'on',
+      four1Status: 'on',
+      four2Status: 'off',
+      bk1Status: 'off',
+      bk2Status: 'off',
+      bk3Status: 'off',
+      bk4Status: 'off',
+      expStatus: 'on'
+    };
+
+    let eq = 'D';
+    let poste = '06h00-18h00';
+    let carriereMode = 'sur prémélange';
+    const statusState = { ...toggleFields };
+    const defaultInputs = Object.fromEntries(inputFields.map(k => [k, document.getElementById(k).value]));
+    const memoryStore = {};
+
+    function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return memoryStore[k] || null; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { memoryStore[k] = v; } }
+    function safeRemove(k) { try { localStorage.removeItem(k); } catch (e) { delete memoryStore[k]; } }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1600);
+    }
+
+    function fmtPair(aId, bId, unit = '') {
+      const a = (document.getElementById(aId).value || '').trim();
+      const b = (document.getElementById(bId).value || '').trim();
+      if (!a && !b) return '';
+      return `${a}${unit} / ${b}${unit}`.trim();
+    }
+
+    function updateUI() {
+      document.querySelectorAll('#posteButtons .poste-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.poste === poste);
+      });
+      document.getElementById('posteLabel').textContent = poste;
+
+      document.querySelectorAll('.toggle-row').forEach(row => {
+        const key = row.dataset.toggle;
+        row.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.val === statusState[key]));
+      });
+
+      const carOn = statusState.carriereStatus === 'on';
+      document.getElementById('carriereModeBox').style.display = carOn ? 'grid' : 'none';
+      document.querySelectorAll('#carriereModeBox .sub-mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === carriereMode);
+      });
+
+      ['cru1', 'cru2', 'four1', 'four2'].forEach(prefix => {
+        const isOn = statusState[prefix + 'Status'] === 'on';
+        const d = document.getElementById(prefix + 'DebitWrap');
+        const r = document.getElementById(prefix + 'ReasonWrap');
+        if (d) d.style.display = isOn ? 'flex' : 'none';
+        if (r) r.style.display = isOn ? 'none' : 'block';
+      });
+
+      ['bk1', 'bk2'].forEach(prefix => {
+        const isOff = statusState[prefix + 'Status'] === 'off';
+        const wrap = document.getElementById(prefix + 'VidangeWrap');
+        if (wrap) wrap.style.display = isOff ? 'block' : 'none';
+      });
+    }
+
+    function fmtCru(label, prefix) {
+      const isOn = statusState[prefix + 'Status'] === 'on';
+      if (isOn) {
+        const val = document.getElementById(prefix + 'Val').value.trim();
+        return val ? `• ${label} : 🟢 ${val.replace(/t\/h/gi, '').trim()} t/h` : `• ${label} : 🟢 En service`;
+      }
+      const reason = document.getElementById(prefix + 'Reason').value.trim();
+      return reason ? `• ${label} : 🔴 à l'arrêt (${reason})` : `• ${label} : 🔴 à l'arrêt`;
+    }
+
+    function fmtFour(label, prefix) {
+      const isOn = statusState[prefix + 'Status'] === 'on';
+      if (isOn) {
+        const val = document.getElementById(prefix + 'Val').value.trim();
+        return val ? `• ${label} : 🟢 ${val.replace(/t\/h/gi, '').trim()} t/h` : `• ${label} : 🟢 En service`;
+      }
+      const reason = document.getElementById(prefix + 'Reason').value.trim();
+      return reason ? `• ${label} : 🔴 à l'arrêt (${reason})` : `• ${label} : 🔴 à l'arrêt`;
+    }
+
+    function fmtBk(code, statusKey, noteKey, vidangeId = null) {
+      const isOn = statusState[statusKey] === 'on';
+      const note = document.getElementById(noteKey).value.trim();
+      if (isOn) return note ? `• Broyeur ${code} : 🟢 en service (${note})` : `• Broyeur ${code} : 🟢 en service`;
+      const parts = [];
+      if (vidangeId && document.getElementById(vidangeId).checked) parts.push('vidange');
+      if (note) parts.push(note);
+      return parts.length ? `• Broyeur ${code} : 🔴 à l'arrêt (${parts.join(' — ')})` : `• Broyeur ${code} : 🔴 à l'arrêt`;
+    }
+
+    function buildMsg() {
+      const v = Object.fromEntries(inputFields.map(k => [k, document.getElementById(k).value.trim()]));
+      const carLine = statusState.carriereStatus === 'on'
+        ? `🟢 En service ${carriereMode}${v.carriereNote ? ' — ' + v.carriereNote : ''}`
+        : `🔴 À l'arrêt${v.carriereNote ? ' (' + v.carriereNote + ')' : ''}`;
+      const homo1 = fmtPair('homoL1A', 'homoL1B', 'm');
+      const homo2 = fmtPair('homoL2A', 'homoL2B', 'm');
+      const vsp1 = v.vsp1;
+      const vsp2 = v.vsp2;
+      const vibLine = (vsp1 || vsp2) ? `\n• Vib Sp1 ${vsp1} / Vib Sp2 ${vsp2}`.replace(/\s*\/\s*$/, '') : '';
+      const expLine = statusState.expStatus === 'on'
+        ? `🟢 Expédition en service${v.expNote ? ' (' + v.expNote + ')' : ''}`
+        : `🔴 Expédition à l'arrêt${v.expNote ? ' (' + v.expNote + ')' : ''}`;
+
+      return [
+        `🟢 *SITUATION 1-2 LIGNE (${poste})*`,
+        `📅 *Date : ${v.date}*`,
+        `👥 *Équipe : ${eq}*`,
+        ``,
+        `⛏️ *CARRIÈRE*`,
+        `• ${carLine}`,
+        ``,
+        `🏭 *CRU*`,
+        fmtCru('Cru 1', 'cru1'),
+        fmtCru('Cru 2', 'cru2'),
+        `• niveau silo homo ligne n°1`,
+        `${homo1}`,
+        `• niveau silo homo ligne n°2`,
+        `${homo2}`,
+        ``,
+        `■ Fours`,
+        fmtFour('four 1', 'four1'),
+        fmtFour('four 2', 'four2') + vibLine,
+        ``,
+        `■ Niveau silos kk`,
+        `silo n° 01 : ${v.kk01}`,
+        `silo n° 02 : ${v.kk02}`,
+        `silo n° 03 : ${v.kk03}`,
+        `silo n° 04 : ${v.kk04}`,
+        `silo n° 05 : ${v.kk05}`,
+        `silo n° 06 : ${v.kk06}`,
+        `silo n° 07 : ${v.kk07}`,
+        `silo n° 08 : ${v.kk08}`,
+        ``,
+        `■ CIMENTS:`,
+        fmtBk('BK1', 'bk1Status', 'bk1Note', 'bk1Vidange'),
+        fmtBk('BK2', 'bk2Status', 'bk2Note', 'bk2Vidange'),
+        fmtBk('BK3', 'bk3Status', 'bk3Note'),
+        fmtBk('BK4', 'bk4Status', 'bk4Note'),
+        ``,
+        `Niveau silos ciments:`,
+        `Silo 01 = ${v.sc01}`,
+        `Silo 02 = ${v.sc02}`,
+        `Silo 03 = ${v.sc03}`,
+        `Silo 04 = ${v.sc04}`,
+        `Silo 05 = ${v.sc05}`,
+        `Silo 06 = ${v.sc06}`,
+        `Silo 07 = ${v.sc07}`,
+        `Silo 08 = ${v.sc08}`,
+        `Silo 09 = ${v.sc09}`,
+        `Silo 10 = ${v.sc10}`,
+        ``,
+        expLine
+      ].join('\n');
+    }
+
+    function loadTeam(team, forceDefaults = false) {
+      eq = team;
+      document.getElementById('teamBadge').textContent = 'Équipe ' + team;
+      document.querySelectorAll('#teams button').forEach(b => b.classList.toggle('active', b.dataset.eq === team));
+      let saved = null;
+      if (!forceDefaults) {
+        try { saved = JSON.parse(safeGet('sit_12l_v5_eq_' + team) || 'null'); } catch (e) { saved = null; }
+      }
+      inputFields.forEach(k => {
+        if (k === 'date') document.getElementById(k).value = getTodayDate();
+        else document.getElementById(k).value = (saved && saved.inputs && saved.inputs[k] !== undefined) ? saved.inputs[k] : defaultInputs[k];
+      });
+      checkFields.forEach(k => {
+        document.getElementById(k).checked = Boolean(saved && saved.checks && saved.checks[k]);
+      });
+      Object.keys(toggleFields).forEach(k => {
+        statusState[k] = (saved && saved.status && saved.status[k]) ? saved.status[k] : toggleFields[k];
+      });
+      poste = (saved && saved.poste) ? saved.poste : '06h00-18h00';
+      carriereMode = (saved && saved.carriereMode) ? saved.carriereMode : 'sur prémélange';
+      updateUI();
+      render();
+    }
+
+    function render() {
+      safeSet('sit_12l_v5_eq_' + eq, JSON.stringify({
+        inputs: Object.fromEntries(inputFields.map(k => [k, document.getElementById(k).value])),
+        checks: Object.fromEntries(checkFields.map(k => [k, document.getElementById(k).checked])),
+        status: { ...statusState },
+        poste,
+        carriereMode
+      }));
+      document.getElementById('preview').textContent = buildMsg();
+    }
+
+    document.querySelectorAll('#posteButtons .poste-btn').forEach(btn => {
+      btn.addEventListener('click', () => { poste = btn.dataset.poste; updateUI(); render(); });
+    });
+    document.querySelectorAll('.toggle-row').forEach(row => {
+      const key = row.dataset.toggle;
+      row.querySelectorAll('.toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => { statusState[key] = btn.dataset.val; updateUI(); render(); });
+      });
+    });
+    document.querySelectorAll('#carriereModeBox .sub-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => { carriereMode = btn.dataset.mode; updateUI(); render(); });
+    });
+
+    const numNavs = Array.from(document.querySelectorAll('.num-nav'));
+    numNavs.forEach((el, idx) => {
+      el.setAttribute('enterkeyhint', idx < numNavs.length - 1 ? 'next' : 'done');
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const next = numNavs[idx + 1];
+          if (next) { next.focus(); next.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          else { el.blur(); }
+        }
+      });
+    });
+
+    inputFields.forEach(k => document.getElementById(k).addEventListener('input', render));
+    checkFields.forEach(k => document.getElementById(k).addEventListener('change', render));
+    document.querySelectorAll('#teams button').forEach(btn => btn.addEventListener('click', () => loadTeam(btn.dataset.eq)));
+    document.getElementById('todayBtn').addEventListener('click', () => { document.getElementById('date').value = getTodayDate(); render(); showToast('تم وضع تاريخ اليوم'); });
+    document.getElementById('resetBtn').addEventListener('click', () => { safeRemove('sit_12l_v5_eq_' + eq); loadTeam(eq, true); showToast('تم التصفير'); });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const txt = buildMsg();
+      try { await navigator.clipboard.writeText(txt); } catch (e) {
+        const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      }
+      showToast('تم النسخ بنجاح');
+    });
+
+    document.getElementById('waBtn').addEventListener('click', () => window.open('https://wa.me/?text=' + encodeURIComponent(buildMsg()), '_blank'));
+
+    loadTeam('D');
+  </script>
+</body>
+</html>
+        
