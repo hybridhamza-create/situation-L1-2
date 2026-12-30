@@ -440,15 +440,27 @@
           </div>
         </div>
 
-        <div class="field">
-          <label>Vib Sp1 / Vib Sp2</label>
+      <div class="field">
+          <label>Vib Sp1</label>
           <div class="pair-wrap">
-            <input type="text" id="vsp1" value="36% / 29%" inputmode="decimal" placeholder="Vib Sp1" class="num-nav" />
+            <input type="text" id="vsp1A" value="36" inputmode="decimal" class="num-nav" />
+            <span class="unit-tag">%</span>
             <span class="sep-tag">/</span>
-            <input type="text" id="vsp2" value="" inputmode="decimal" placeholder="Vib Sp2" class="num-nav" />
+            <input type="text" id="vsp1B" value="29" inputmode="decimal" class="num-nav" />
+            <span class="unit-tag">%</span>
           </div>
         </div>
-      </div>
+
+        <div class="field">
+          <label>Vib Sp2</label>
+          <div class="pair-wrap">
+            <input type="text" id="vsp2A" value="34" inputmode="decimal" placeholder="Sp2-1" class="num-nav" />
+            <span class="unit-tag">%</span>
+            <span class="sep-tag">/</span>
+            <input type="text" id="vsp2B" value="44" inputmode="decimal" placeholder="Sp2-2" class="num-nav" />
+            <span class="unit-tag">%</span>
+          </div>
+        </div>
 
       <div class="section">
         <div class="section-title">■ Niveau silos kk</div>
@@ -540,7 +552,7 @@
       'date', 'carriereNote',
       'cru1Val', 'cru1Reason', 'cru2Val', 'cru2Reason',
       'homoL1A', 'homoL1B', 'homoL2A', 'homoL2B',
-      'four1Val', 'four1Reason', 'four2Val', 'four2Reason', 'vsp1', 'vsp2',
+      'four1Val', 'four1Reason', 'four2Val', 'four2Reason', 'vsp1A','vsp1B','vsp2A','vsp2B',
       'kk01','kk02','kk03','kk04','kk05','kk06','kk07','kk08',
       'bk1Note','bk2Note','bk3Note','bk4Note',
       'sc01','sc02','sc03','sc04','sc05','sc06','sc07','sc08','sc09','sc10',
@@ -653,8 +665,12 @@
         : `🔴 À l'arrêt${v.carriereNote ? ' (' + v.carriereNote + ')' : ''}`;
       const homo1 = fmtPair('homoL1A', 'homoL1B', 'm');
       const homo2 = fmtPair('homoL2A', 'homoL2B', 'm');
-      const vsp1 = v.vsp1;
-      const vsp2 = v.vsp2;
+      const vsp1 = fmtPair('vsp1A', 'vsp1B', '%');
+      const vsp2 = fmtPair('vsp2A', 'vsp2B', '%');
+      const vibLines = [
+        vsp1 ? `• Vib Sp1 ${vsp1}` : '',
+        vsp2 ? `• Vib Sp2 ${vsp2}` : ''
+      ].filter(Boolean).join('\n');
       const vibLine = (vsp1 || vsp2) ? `\n• Vib Sp1 ${vsp1} / Vib Sp2 ${vsp2}`.replace(/\s*\/\s*$/, '') : '';
       const expLine = statusState.expStatus === 'on'
         ? `🟢 Expédition en service${v.expNote ? ' (' + v.expNote + ')' : ''}`
@@ -678,7 +694,7 @@
         ``,
         `■ Fours`,
         fmtFour('four 1', 'four1'),
-        fmtFour('four 2', 'four2') + vibLine,
+        fmtFour('four 2', 'four2') + (vibLines ? `\n${vibLines}` : ''),
         ``,
         `■ Niveau silos kk`,
         `silo n° 01 : ${v.kk01}`,
@@ -718,7 +734,7 @@
       document.querySelectorAll('#teams button').forEach(b => b.classList.toggle('active', b.dataset.eq === team));
       let saved = null;
       if (!forceDefaults) {
-        try { saved = JSON.parse(safeGet('sit_12l_v5_eq_' + team) || 'null'); } catch (e) { saved = null; }
+        try { saved = JSON.parse(safeGet('sit_12l_v6_eq_' + team) || 'null'); } catch (e) { saved = null; }
       }
       inputFields.forEach(k => {
         if (k === 'date') document.getElementById(k).value = getTodayDate();
@@ -737,7 +753,7 @@
     }
 
     function render() {
-      safeSet('sit_12l_v5_eq_' + eq, JSON.stringify({
+      safeSet('sit_12l_v6_eq_' + eq, JSON.stringify({
         inputs: Object.fromEntries(inputFields.map(k => [k, document.getElementById(k).value])),
         checks: Object.fromEntries(checkFields.map(k => [k, document.getElementById(k).checked])),
         status: { ...statusState },
